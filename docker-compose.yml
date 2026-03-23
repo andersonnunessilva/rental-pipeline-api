@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres
+    container_name: rental-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rental
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    container_name: rental-api
+    depends_on:
+      - postgres
+    environment:
+      - ConnectionStrings__Default=Host=postgres;Database=rental;Username=postgres;Password=postgres
+    ports:
+      - "5000:80"
+    restart: always
